@@ -1,0 +1,26 @@
+{
+  "name": "todo-microfrontends",
+  "version": "1.0.0",
+  "description": "Todo List Application with Microfrontends",
+  "private": true,
+  "workspaces": [
+    "host",
+    "todo-list",
+    "add-todo",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:host\" \"npm run dev:todo-list\" \"npm run dev:add-todo\"",
+    "dev:host": "cd host && npm run dev",
+    "dev:todo-list": "cd todo-list && npm run dev",
+    "dev:add-todo": "cd add-todo && npm run dev",
+    "build": "npm run build:host && npm run build:todo-list && npm run build:add-todo",
+    "build:host": "cd host && npm run build",
+    "build:todo-list": "cd todo-list && npm run build",
+    "build:add-todo": "cd add-todo && npm run build",
+    "install:all": "npm install && cd host && npm install && cd ../todo-list && npm install && cd ../add-todo && npm install && cd ../shared && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
